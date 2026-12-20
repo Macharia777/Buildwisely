@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "builds": [
+    { "src": "api/index.py", "use": "@vercel/python" },
+    { "src": "package.json", "use": "@vercel/static-build", "config": { "distDir": "public" } }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/index.py", "headers": { "Cache-Control": "private, no-store" } },
+    { "handle": "filesystem" },
+    { "src": "/(client|architect|manager|admin)(/.*)?", "dest": "/$1/index.html" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}

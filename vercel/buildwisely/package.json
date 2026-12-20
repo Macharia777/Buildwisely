@@ -1,0 +1,7 @@
+{
+  "name": "buildwisely-portals",
+  "private": true,
+  "scripts": {
+    "vercel-build": "node prepare.mjs"
+  }
+}
